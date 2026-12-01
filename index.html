@@ -1,97 +1,341 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b16">
 <title>J.A.R.V.I.S. | Sra.Ravena</title>
 
 <style>
-* { box-sizing: border-box; }
+:root {
+  --blue: #48baff;
+  --light: #b9e5ff;
+  --muted: #6e91b5;
+  --panel: rgba(10, 24, 44, .82);
+  --border: rgba(65, 166, 235, .28);
+  --red: #a94b62;
+  --gold: #b99a62;
+}
+
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   min-height: 100vh;
-  background: radial-gradient(circle at center, #101d36, #030610 70%);
-  color: #dcecff;
+  color: #dceeff;
+  background:
+    radial-gradient(ellipse at 50% 25%, #102849 0%, #071324 42%, #030711 100%);
   font-family: Arial, sans-serif;
   text-align: center;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .15;
+  background-image:
+    linear-gradient(rgba(65,150,220,.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(65,150,220,.12) 1px, transparent 1px);
+  background-size: 35px 35px;
+  mask-image: linear-gradient(to bottom, black, transparent);
 }
 
 header {
-  padding: 24px 15px;
-  border-bottom: 1px solid #173b65;
-  letter-spacing: 4px;
-  color: #65baff;
+  position: relative;
+  padding: 22px 15px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(3, 10, 22, .65);
 }
 
-h1 { font-size: 22px; }
+header h1 {
+  margin: 0;
+  color: var(--light);
+  font-size: 23px;
+  letter-spacing: 7px;
+  text-shadow: 0 0 15px var(--blue);
+}
+
+header small {
+  display: block;
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 4px;
+}
 
 .greeting {
-  margin-top: 35px;
-  color: #91bce8;
-  font-size: 15px;
+  margin: 30px 15px 0;
+}
+
+.eyebrow {
+  color: var(--blue);
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.greeting h2 {
+  margin: 12px 0 6px;
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.greeting p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.reactor {
+  width: 245px;
+  height: 245px;
+  margin: 28px auto 20px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(72, 186, 255, .65);
+}
+
+.ring-one {
+  inset: 4px;
+  border-style: dashed;
+  animation: rotate 24s linear infinite;
+}
+
+.ring-two {
+  inset: 17px;
+  border-width: 2px;
+  border-color: transparent #48baff #48baff transparent;
+  animation: rotate 8s linear infinite;
+}
+
+.ring-three {
+  inset: 32px;
+  border-style: dotted;
+  animation: rotate-back 15s linear infinite;
 }
 
 .core {
-  width: 210px;
-  height: 210px;
-  margin: 35px auto;
-  border: 3px solid #37aaff;
+  width: 132px;
+  height: 132px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  box-shadow: 0 0 20px #168cff,
-              inset 0 0 25px #168cff;
-  animation: pulse 3s infinite alternate;
+  position: relative;
+  background: radial-gradient(circle, #1c83c5 0%, #0a3157 42%, #061326 75%);
+  border: 2px solid #7bd3ff;
+  box-shadow:
+    0 0 18px #168cff,
+    0 0 48px rgba(22, 140, 255, .55),
+    inset 0 0 25px #168cff;
+  animation: breathe 3s ease-in-out infinite alternate;
 }
 
 .core span {
-  font-size: 28px;
-  color: #a8dcff;
-  letter-spacing: 3px;
+  color: #e3f6ff;
+  font-size: 19px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 12px white;
 }
 
-@keyframes pulse {
-  from { box-shadow: 0 0 12px #168cff, inset 0 0 15px #168cff; }
-  to { box-shadow: 0 0 35px #168cff, inset 0 0 30px #168cff; }
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rotate-back {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes breathe {
+  from { box-shadow: 0 0 15px #168cff, inset 0 0 15px #168cff; }
+  to { box-shadow: 0 0 40px #168cff, inset 0 0 30px #168cff; }
+}
+
+.reactor.active .core {
+  background: radial-gradient(circle, #42c7ff, #1266a9 48%, #061326 78%);
+  box-shadow: 0 0 55px #28baff, inset 0 0 35px white;
+}
+
+.reactor.active .ring-two {
+  animation-duration: 2s;
 }
 
 .status {
-  color: #65baff;
+  color: var(--blue);
+  font-size: 11px;
   letter-spacing: 3px;
+  margin: 12px 0 8px;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 10px var(--blue);
+}
+
+.status.active {
+  color: #8dffcf;
+}
+
+.status.active .status-dot {
+  background: #8dffcf;
+  box-shadow: 0 0 10px #8dffcf;
+}
+
+.subtitle {
+  color: var(--muted);
   font-size: 12px;
+  margin-bottom: 25px;
 }
 
 .panel {
-  margin: 20px;
-  padding: 20px;
-  background: #0b1425;
-  border: 1px solid #17436c;
-  border-radius: 12px;
+  position: relative;
+  margin: 14px 16px;
+  padding: 19px;
   text-align: left;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,.2);
+  backdrop-filter: blur(10px);
 }
 
-.panel h2 {
-  color: #69baff;
-  font-size: 16px;
+.panel h3 {
+  margin: 0 0 15px;
+  color: var(--blue);
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 500;
+}
+
+.message {
+  min-height: 35px;
+  color: #c8e4ff;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 14px;
 }
 
 button {
-  background: #102b49;
-  color: #b9ddff;
-  border: 1px solid #278bd2;
-  border-radius: 8px;
-  padding: 12px 18px;
-  margin: 5px;
+  padding: 12px 16px;
+  border-radius: 7px;
+  border: 1px solid #2688c7;
+  background: #102c4a;
+  color: #cceaff;
+  font-size: 12px;
   cursor: pointer;
 }
 
-button:active { background: #205b91; }
+button:active {
+  background: #205b91;
+}
+
+button.primary {
+  background: linear-gradient(135deg, #1266a5, #16416b);
+  box-shadow: 0 0 13px rgba(35,150,255,.18);
+}
+
+.clock {
+  color: #d9efff;
+  font-size: 22px;
+  letter-spacing: 2px;
+  margin: 8px 0;
+}
+
+.date {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.task-input {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.task-input input {
+  width: 100%;
+  min-width: 0;
+  padding: 11px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: #071426;
+  color: white;
+  outline: none;
+}
+
+.task-input input:focus {
+  border-color: var(--blue);
+}
+
+.task-list {
+  display: grid;
+  gap: 10px;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #c5dcf3;
+  font-size: 13px;
+}
+
+.task input {
+  accent-color: var(--blue);
+}
+
+.task.done span {
+  text-decoration: line-through;
+  color: #71869d;
+}
+
+.task button {
+  margin-left: auto;
+  padding: 5px 8px;
+  color: #d89aaa;
+  border-color: rgba(169,75,98,.4);
+  background: transparent;
+}
 
 footer {
-  padding: 25px;
-  color: #54718f;
-  font-size: 11px;
+  padding: 28px 12px;
+  color: #526d8b;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+footer span {
+  color: var(--gold);
+}
+
+@media (min-width: 650px) {
+  .panel {
+    max-width: 550px;
+    margin: 16px auto;
+  }
 }
 </style>
 </head>
@@ -100,66 +344,183 @@ footer {
 
 <header>
   <h1>J.A.R.V.I.S.</h1>
-  <small>PERSONAL ASSISTANT SYSTEM</small>
+  <small>PERSONAL INTELLIGENCE SYSTEM</small>
 </header>
 
-<div class="greeting">
-  SISTEMA INICIALIZADO
-  <h2>Olá, Sra.Ravena.</h2>
+<section class="greeting">
+  <div class="eyebrow">SYSTEM ONLINE</div>
+  <h2>Olá, Sra. Ravena.</h2>
   <p>É bom tê-la de volta.</p>
+</section>
+
+<div class="reactor" id="reactor" onclick="toggleSystem()">
+  <div class="ring ring-one"></div>
+  <div class="ring ring-two"></div>
+  <div class="ring ring-three"></div>
+  <div class="core">
+    <span>J.A.R.V.I.S.</span>
+  </div>
 </div>
 
-<div class="core">
-  <span>J.A.R.V.I.S.</span>
+<div class="status" id="status">
+  <span class="status-dot"></span>SISTEMA EM ESPERA
 </div>
 
-<div class="status" id="status">● SISTEMA EM ESPERA</div>
+<div class="subtitle">Toque no núcleo para ativar o sistema</div>
 
-<div class="panel">
-  <h2>◈ CENTRAL DE COMANDO</h2>
-  <p id="message">Aguardando suas instruções, senhorita Ravena.</p>
-  <button onclick="respond()">Iniciar sistema</button>
-  <button onclick="standby()">Modo espera</button>
-</div>
+<section class="panel">
+  <h3>◈ CENTRAL DE COMANDO</h3>
+  <div class="message" id="message">
+    Aguardando suas instruções, senhora.
+  </div>
+  <div class="buttons">
+    <button class="primary" onclick="activateSystem()">Iniciar sistema</button>
+    <button onclick="standby()">Modo espera</button>
+  </div>
+</section>
 
-<div class="panel">
-  <h2>◈ DATA E HORÁRIO</h2>
-  <p id="clock"></p>
-</div>
+<section class="panel">
+  <h3>◈ DATA E HORÁRIO</h3>
+  <div class="clock" id="clock">00:00:00</div>
+  <div class="date" id="date"></div>
+</section>
 
-<div class="panel">
-  <h2>◈ LISTA DE TAREFAS</h2>
-  <label><input type="checkbox"> Organizar estudos</label><br><br>
-  <label><input type="checkbox"> Atualizar agenda</label><br><br>
-  <label><input type="checkbox"> Projeto pessoal</label>
-</div>
+<section class="panel">
+  <h3>◈ GERENCIADOR DE TAREFAS</h3>
+  <div class="task-input">
+    <input id="newTask" type="text" placeholder="Adicionar nova tarefa...">
+    <button class="primary" onclick="addTask()">+</button>
+  </div>
+  <div class="task-list" id="taskList"></div>
+</section>
 
 <footer>
-  STARK TECHNOLOGY INTERFACE · RAVENA EDITION
+  RAVENA <span>◈</span> PERSONAL SYSTEM
 </footer>
 
 <script>
+const statusElement = document.getElementById("status");
+const messageElement = document.getElementById("message");
+const reactor = document.getElementById("reactor");
+
 function updateClock() {
+  const now = new Date();
+
   document.getElementById("clock").textContent =
-    new Date().toLocaleString("pt-BR");
+    now.toLocaleTimeString("pt-BR");
+
+  document.getElementById("date").textContent =
+    now.toLocaleDateString("pt-BR", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
 }
 
 setInterval(updateClock, 1000);
 updateClock();
 
-function respond() {
-  document.getElementById("status").textContent =
-    "● SISTEMA ATIVO";
-  document.getElementById("message").textContent =
-    "Às suas ordens, senhorita Ravena.";
+function activateSystem() {
+  statusElement.classList.add("active");
+  statusElement.innerHTML =
+    '<span class="status-dot"></span>SISTEMA ATIVO';
+
+  reactor.classList.add("active");
+
+  messageElement.textContent =
+    "Sistema operacional. Às suas ordens, senhorita Ravena.";
 }
 
 function standby() {
-  document.getElementById("status").textContent =
-    "● SISTEMA EM ESPERA";
-  document.getElementById("message").textContent =
-    "Aguardando suas instruções.";
+  statusElement.classList.remove("active");
+  statusElement.innerHTML =
+    '<span class="status-dot"></span>SISTEMA EM ESPERA';
+
+  reactor.classList.remove("active");
+
+  messageElement.textContent =
+    "Entrando em modo de espera. Estarei aguardando.";
 }
+
+function toggleSystem() {
+  if (reactor.classList.contains("active")) {
+    standby();
+  } else {
+    activateSystem();
+  }
+}
+
+// Tarefas salvas no navegador
+let tasks = [];
+
+try {
+  tasks = JSON.parse(localStorage.getItem("ravenaTasks")) || [];
+} catch (error) {
+  tasks = [];
+}
+
+function saveTasks() {
+  localStorage.setItem("ravenaTasks", JSON.stringify(tasks));
+}
+
+function renderTasks() {
+  const list = document.getElementById("taskList");
+  list.innerHTML = "";
+
+  if (tasks.length === 0) {
+    list.innerHTML =
+      '<div class="date">Nenhuma tarefa cadastrada.</div>';
+    return;
+  }
+
+  tasks.forEach((task, index) => {
+    const item = document.createElement("div");
+    item.className = "task" + (task.done ? " done" : "");
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = task.done;
+    checkbox.addEventListener("change", () => {
+      tasks[index].done = checkbox.checked;
+      saveTasks();
+      renderTasks();
+    });
+
+    const label = document.createElement("span");
+    label.textContent = task.text;
+
+    const remove = document.createElement("button");
+    remove.textContent = "×";
+    remove.setAttribute("aria-label", "Excluir tarefa");
+    remove.addEventListener("click", () => {
+      tasks.splice(index, 1);
+      saveTasks();
+      renderTasks();
+    });
+
+    item.append(checkbox, label, remove);
+    list.appendChild(item);
+  });
+}
+
+function addTask() {
+  const input = document.getElementById("newTask");
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  tasks.push({ text: text, done: false });
+  saveTasks();
+  renderTasks();
+  input.value = "";
+}
+
+document.getElementById("newTask").addEventListener("keydown", event => {
+  if (event.key === "Enter") addTask();
+});
+
+renderTasks();
 </script>
 
 </body>
