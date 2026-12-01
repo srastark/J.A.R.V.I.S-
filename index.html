@@ -450,7 +450,77 @@ function toggleSystem() {
     activateSystem();
   }
 }
+// SISTEMA DE VOZ
 
+const SpeechRecognition =
+  window.SpeechRecognition || window.webkitSpeechRecognition;
+
+let recognition;
+let isListening = false;
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) {
+    messageElement.textContent = text;
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "pt-BR";
+  speech.rate = 0.95;
+  speech.pitch = 0.9;
+
+  window.speechSynthesis.speak(speech);
+}
+
+function startListening() {
+  if (!SpeechRecognition) {
+    messageElement.textContent =
+      "O reconhecimento de voz não está disponível neste navegador.";
+    return;
+  }
+
+  if (isListening) return;
+
+  recognition = new SpeechRecognition();
+  recognition.lang = "pt-BR";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  recognition.onstart = () => {
+    isListening = true;
+    statusElement.innerHTML =
+      '<span class="status-dot"></span>OUVINDO SUA VOZ';
+    messageElement.textContent =
+      "Estou ouvindo, senhorita Ravena.";
+  };
+
+  recognition.onresult = (event) => {
+    const phrase = event.results[0][0].transcript;
+    messageElement.textContent = "Você disse: " + phrase;
+    speak("Compreendi. Você disse: " + phrase);
+  };
+
+  recognition.onerror = () => {
+    messageElement.textContent =
+      "Não consegui ouvir corretamente. Tente novamente.";
+  };
+
+  recognition.onend = () => {
+    isListening = false;
+    statusElement.innerHTML =
+      '<span class="status-dot"></span>SISTEMA ATIVO';
+  };
+
+  try {
+    recognition.start();
+  } catch (error) {
+    isListening = false;
+    messageElement.textContent =
+      "Não foi possível iniciar o microfone. Tente novamente.";
+  }
+}
 // Tarefas salvas no navegador
 let tasks = [];
 
