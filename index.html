@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J.A.R.V.I.S. | Sra.Ravena</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at center, #101d36, #030610 70%);
+  color: #dcecff;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+header {
+  padding: 24px 15px;
+  border-bottom: 1px solid #173b65;
+  letter-spacing: 4px;
+  color: #65baff;
+}
+
+h1 { font-size: 22px; }
+
+.greeting {
+  margin-top: 35px;
+  color: #91bce8;
+  font-size: 15px;
+}
+
+.core {
+  width: 210px;
+  height: 210px;
+  margin: 35px auto;
+  border: 3px solid #37aaff;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 20px #168cff,
+              inset 0 0 25px #168cff;
+  animation: pulse 3s infinite alternate;
+}
+
+.core span {
+  font-size: 28px;
+  color: #a8dcff;
+  letter-spacing: 3px;
+}
+
+@keyframes pulse {
+  from { box-shadow: 0 0 12px #168cff, inset 0 0 15px #168cff; }
+  to { box-shadow: 0 0 35px #168cff, inset 0 0 30px #168cff; }
+}
+
+.status {
+  color: #65baff;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+.panel {
+  margin: 20px;
+  padding: 20px;
+  background: #0b1425;
+  border: 1px solid #17436c;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.panel h2 {
+  color: #69baff;
+  font-size: 16px;
+}
+
+button {
+  background: #102b49;
+  color: #b9ddff;
+  border: 1px solid #278bd2;
+  border-radius: 8px;
+  padding: 12px 18px;
+  margin: 5px;
+  cursor: pointer;
+}
+
+button:active { background: #205b91; }
+
+footer {
+  padding: 25px;
+  color: #54718f;
+  font-size: 11px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>J.A.R.V.I.S.</h1>
+  <small>PERSONAL ASSISTANT SYSTEM</small>
+</header>
+
+<div class="greeting">
+  SISTEMA INICIALIZADO
+  <h2>Olá, Sra.Ravena.</h2>
+  <p>É bom tê-la de volta.</p>
+</div>
+
+<div class="core">
+  <span>J.A.R.V.I.S.</span>
+</div>
+
+<div class="status" id="status">● SISTEMA EM ESPERA</div>
+
+<div class="panel">
+  <h2>◈ CENTRAL DE COMANDO</h2>
+  <p id="message">Aguardando suas instruções, senhorita Ravena.</p>
+  <button onclick="respond()">Iniciar sistema</button>
+  <button onclick="standby()">Modo espera</button>
+</div>
+
+<div class="panel">
+  <h2>◈ DATA E HORÁRIO</h2>
+  <p id="clock"></p>
+</div>
+
+<div class="panel">
+  <h2>◈ LISTA DE TAREFAS</h2>
+  <label><input type="checkbox"> Organizar estudos</label><br><br>
+  <label><input type="checkbox"> Atualizar agenda</label><br><br>
+  <label><input type="checkbox"> Projeto pessoal</label>
+</div>
+
+<footer>
+  STARK TECHNOLOGY INTERFACE · RAVENA EDITION
+</footer>
+
+<script>
+function updateClock() {
+  document.getElementById("clock").textContent =
+    new Date().toLocaleString("pt-BR");
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+function respond() {
+  document.getElementById("status").textContent =
+    "● SISTEMA ATIVO";
+  document.getElementById("message").textContent =
+    "Às suas ordens, senhorita Ravena.";
+}
+
+function standby() {
+  document.getElementById("status").textContent =
+    "● SISTEMA EM ESPERA";
+  document.getElementById("message").textContent =
+    "Aguardando suas instruções.";
+}
+</script>
+
+</body>
+</html>
