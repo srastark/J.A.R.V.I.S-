@@ -494,13 +494,16 @@ function startListening() {
     statusElement.innerHTML =
       '<span class="status-dot"></span>OUVINDO SUA VOZ';
     messageElement.textContent =
-      "Estou ouvindo, senhorita Ravena.";
+      "Estou ouvindo, sra. Ravena.";
   };
 let chatHistory = [];
   recognition.onresult = async (event) => {
   const phrase = event.results[0][0].transcript;
   messageElement.textContent = "Pensando...";
-
+chatHistory.push({
+  role: "user",
+  content: phrase
+});
   try {
     const response = await fetch(
       "https://jarvis-brain.julia-gaddi88.workers.dev",
@@ -524,7 +527,14 @@ let chatHistory = [];
     const answer =
       data.choices?.[0]?.message?.content ||
       "Não consegui formular uma resposta.";
+chatHistory.push({
+  role: "assistant",
+  content: answer
+});
 
+if (chatHistory.length > 20) {
+  chatHistory = chatHistory.slice(-20);
+  }
     messageElement.textContent = answer;
     speak(answer);
 
