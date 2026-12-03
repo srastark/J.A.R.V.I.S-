@@ -526,8 +526,9 @@ recognition.onresult = async (event) => {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          messages: chatHistory
-        })
+  conversationId: conversationId,
+  messages: chatHistory
+})
       }
     );
 
