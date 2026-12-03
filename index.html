@@ -496,7 +496,7 @@ function startListening() {
     messageElement.textContent =
       "Estou ouvindo, senhorita Ravena.";
   };
-
+let chatHistory = [];
   recognition.onresult = async (event) => {
   const phrase = event.results[0][0].transcript;
   messageElement.textContent = "Pensando...";
@@ -509,9 +509,7 @@ function startListening() {
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({
-          messages: [
-            { role: "user", content: phrase }
+        messages: chatHistory
           ]
         })
       }
