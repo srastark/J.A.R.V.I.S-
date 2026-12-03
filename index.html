@@ -496,7 +496,13 @@ function startListening() {
     messageElement.textContent =
       "Estou ouvindo, sra. Ravena.";
   };
-let chatHistory = [];
+let conversationId = localStorage.getItem("jarvisConversationId");
+
+if (!conversationId) {
+  conversationId = crypto.randomUUID();
+  localStorage.setItem("jarvisConversationId", conversationId);
+}
+  let chatHistory = [];
 
 recognition.onresult = async (event) => {
   const phrase = event.results[0][0].transcript;
